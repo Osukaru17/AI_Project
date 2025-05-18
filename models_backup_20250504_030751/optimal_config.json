@@ -1,0 +1,72 @@
+{
+    "model": {
+        "type": "ensemble",
+        "components": [
+            {
+                "type": "lstm_attention",
+                "sequence_length": 72,
+                "lstm_units": 256,
+                "attention_heads": 8,
+                "dropout": 0.3,
+                "weight": 0.4
+            },
+            {
+                "type": "transformer",
+                "layers": 4,
+                "attention_heads": 12,
+                "weight": 0.3
+            },
+            {
+                "type": "xgboost",
+                "max_depth": 7,
+                "weight": 0.3
+            }
+        ]
+    },
+    "features": {
+        "technical_indicators": [
+            "rsi",
+            "macd",
+            "bollinger",
+            "stochastic",
+            "atr",
+            "adx",
+            "ichimoku"
+        ],
+        "onchain_metrics": [
+            "mempool_count",
+            "whale_transactions",
+            "network_difficulty",
+            "exchange_inflows",
+            "exchange_outflows",
+            "active_addresses"
+        ],
+        "market_microstructure": [
+            "orderbook_imbalance",
+            "market_depth",
+            "bid_ask_spread",
+            "vwap"
+        ],
+        "sentiment": [
+            "twitter_sentiment",
+            "news_sentiment",
+            "fear_greed_index"
+        ]
+    },
+    "training": {
+        "lookback_window": "72 minutes",
+        "prediction_horizon": "5 minutes",
+        "cross_validation": "TimeSeriesSplit(5)",
+        "data_augmentation": true,
+        "sequence_weighting": "exponential_recency"
+    },
+    "execution": {
+        "latency_optimization": true,
+        "mev_protection": true,
+        "circuit_breakers": {
+            "volatility_threshold": 0.05,
+            "manipulation_score_threshold": 0.1,
+            "max_consecutive_losses": 3
+        }
+    }
+}

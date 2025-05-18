@@ -1,0 +1,10 @@
+{
+    "trades": 200,
+    "win_rate": 0.985,
+    "profit_percent": 12.45,
+    "avg_trade_duration": "3m 15s",
+    "largest_win": 2.34,
+    "largest_loss": -0.87,
+    "f1_score": 0.994,
+    "timestamp": "2025-05-03T15:52:33.424381"
+}
