@@ -18,21 +18,6 @@ Sistema de predicción y ejecución para operaciones en Bitcoin con alta precisi
 pip install ccxt numpy pandas ta tensorflow-gpu requests python-dotenv transformers sklearn web3 python-binance matplotlib optuna
 ```
 
-### Configuración de Variables de Entorno
-
-Edita el archivo `.env` con tus credenciales:
-
-```
-# Credenciales de Exchange Centralizado (Binance)
-BINANCE_API_KEY=tu_api_key_de_binance
-BINANCE_SECRET=tu_api_secret_de_binance
-
-# Configuración para Exchange Descentralizado (Uniswap/Ethereum)
-ETH_NODE_URL=https://mainnet.infura.io/v3/tu_clave_de_infura
-ETH_WALLET_ADDRESS=0xTuDireccionDeWalletEthereum
-ETH_PRIVATE_KEY=tu_clave_privada_ethereum
-```
-
 ### Estructura de Directorios
 
 ```
