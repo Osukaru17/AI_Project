@@ -1,0 +1,1419 @@
+# ====================================================================
+# CONFIGURACIÓN MAESTRA PARA BITCOIN TRADING SYSTEM v2.0
+# Archivo único que centraliza toda la configuración del sistema
+# ====================================================================
+
+# === INFORMACIÓN DEL SISTEMA ===
+system:
+  name: "Bitcoin Trading AI System"
+  version: "2.1.0"
+  author: "Oscar Alderete"
+  description: "Sistema avanzado de predicción y trading de Bitcoin con NAS"
+  created: "2025-02-16"
+  environment: "development"  # development, production, testing
+
+# === CONFIGURACIÓN DE DATOS ===
+data:
+  # Fuente de datos
+  source: "binance"  # binance, synthetic, file
+  symbol: "BTC/USDT"
+  
+  # Parámetros temporales
+  historical_days: 3657
+  timeframe: "1m"  # 1m, 5m, 15m, 1h, 4h, 1d
+  timezone: "UTC"
+  
+  # Generación de datos sintéticos
+  synthetic:
+    n_samples: 2000
+    base_price: 45000
+    volatility_regimes: [0.015, 0.035, 0.075]
+    regime_probabilities: [0.6, 0.3, 0.1]
+    trend_strength_range: [-0.0001, 0.0001]
+    jump_probability: 0.001
+    seed: 42
+  
+  # Validación y limpieza
+  validation:
+    enabled: true
+    min_samples: 1000
+    max_outliers_pct: 5.0
+    fill_method: "interpolate"  # interpolate, forward_fill, median
+    outlier_detection: "iqr"    # iqr, isolation_forest, zscore
+
+# === CONFIGURACIÓN DE FEATURES ===
+features:
+  # Selección automática
+  selection:
+    enabled: true
+    method: "mutual_info"  # mutual_info, f_regression, rfe
+    k_best: 25
+    variance_threshold: 1e-8
+  
+  # Características técnicas básicas
+  technical_indicators:
+    rsi:
+      enabled: true
+      periods: [7, 14, 21, 50]
+    
+    macd:
+      enabled: true
+      configs:
+        - {fast: 12, slow: 26, signal: 9}
+        - {fast: 5, slow: 35, signal: 5}
+        - {fast: 19, slow: 39, signal: 9}
+    
+    bollinger_bands:
+      enabled: true
+      periods: [10, 20, 50]
+      num_std: 2
+    
+    moving_averages:
+      enabled: true
+      ema_periods: [5, 10, 20, 50, 100, 200]
+      sma_periods: [5, 10, 20, 50, 100, 200]
+    
+    momentum:
+      enabled: true
+      periods: [5, 10, 14, 20]
+    
+    stochastic:
+      enabled: true
+      configs:
+        - {k_period: 14, d_period: 3}
+        - {k_period: 21, d_period: 5}
+    
+    williams_r:
+      enabled: true
+      periods: [14, 21]
+    
+    cci:
+      enabled: true
+      periods: [14, 20]
+  
+  # Características de microestructura
+  microstructure:
+    enabled: true
+    features:
+      - "hl_spread"
+      - "oc_spread"
+      - "ho_spread"
+      - "cl_spread"
+      - "true_range"
+      - "atr_14"
+      - "atr_21"
+      - "volume_ratio"
+      - "volume_momentum"
+      - "pv_trend"
+      - "vwap_20"
+      - "price_vwap_ratio"
+  
+  # Características temporales
+  temporal:
+    enabled: true
+    features:
+      - "hour_sin"
+      - "hour_cos"
+      - "day_sin"
+      - "day_cos"
+      - "month_sin"
+      - "month_cos"
+      - "is_market_open"
+      - "is_weekend"
+      - "is_month_end"
+      - "is_quarter_end"
+  
+  # Características de volatilidad
+  volatility:
+    enabled: true
+    windows: [5, 10, 20, 60]
+    estimators:
+      - "realized_vol"
+      - "parkinson_vol"
+      - "gk_vol"
+      - "intraday_vol"
+      - "vol_regime"
+
+# === CONFIGURACIÓN DEL MODELO ===
+model:
+  # Arquitectura base
+  type: "enhanced_lstm"  # lstm, bilstm, transformer, hybrid
+  sequence_length: 60
+  prediction_horizons: [1, 5, 15]  # minutos
+  main_horizon: 5  # horizonte principal para entrenamiento
+  
+  # Arquitectura LSTM
+  lstm:
+    layers: 2
+    units: [256, 128]
+    dropout_rate: 0.3
+    recurrent_dropout: 0.2
+    use_bidirectional: true
+    return_sequences: false
+  
+  # Capas densas
+  dense:
+    layers: 2
+    units: [128, 64]
+    activation: "relu"
+    dropout_rate: 0.4
+  
+  # Componentes avanzados
+  components:
+    use_cnn: false
+    cnn_filters: [64, 32]
+    cnn_kernel_size: 3
+    
+    use_attention: true
+    attention_dim: 128
+    attention_heads: 4
+    
+    use_residual: true
+    use_batch_norm: true
+    use_layer_norm: false
+  
+  # Regularización
+  regularization:
+    l1_reg: 0.001
+    l2_reg: 0.001
+    dropout_rate: 0.3
+    use_focal_loss: true
+    use_label_smoothing: true
+    label_smoothing: 0.1
+    class_weight_auto: true
+  
+  # Salidas del modelo
+  outputs:
+    direction:
+      enabled: true
+      threshold: 0.0001  # umbral mínimo de cambio
+      loss: "binary_crossentropy"
+      weight: 0.6
+    
+    change:
+      enabled: true
+      scale_factor: 1000  # escalar para mejor convergencia
+      loss: "huber"
+      weight: 0.3
+    
+    volatility:
+      enabled: false
+      loss: "mse"
+      weight: 0.1
+
+# === CONFIGURACIÓN DE ENTRENAMIENTO ===
+training:
+  # Parámetros básicos
+  epochs: 150
+  batch_size: 64
+  validation_split: 0.2
+  test_split: 0.15
+  
+  # Optimizador
+  optimizer:
+    type: "adam"  # adam, adamw, rmsprop, sgd
+    learning_rate: 0.0005
+    beta_1: 0.9
+    beta_2: 0.999
+    epsilon: 1e-7
+    clipnorm: 1.0
+    clipvalue: null
+  
+  # Planificador de learning rate
+  lr_scheduler:
+    enabled: true
+    type: "reduce_on_plateau"  # reduce_on_plateau, cosine, exponential
+    factor: 0.3
+    patience: 10
+    min_lr: 1e-8
+    warmup_epochs: 10
+  
+  # Early stopping
+  early_stopping:
+    enabled: true
+    monitor: "val_loss"
+    patience: 25
+    restore_best_weights: true
+    min_delta: 0.0001
+  
+  # Callbacks adicionales
+  callbacks:
+    model_checkpoint:
+      enabled: true
+      save_best_only: true
+      save_weights_only: false
+    
+    tensorboard:
+      enabled: true
+      log_dir: "log/tensorboard"
+    
+    csv_logger:
+      enabled: true
+      filename: "log/training_log.csv"
+  
+  # Validación temporal
+  time_series_split:
+    enabled: true
+    n_splits: 5
+    test_size: null
+
+# === CONFIGURACIÓN NAS (Neural Architecture Search) ===
+nas:
+  # General
+  enabled: true
+  algorithm: "optuna_kerastuner"  # optuna, kerastuner, optuna_kerastuner, nni
+  
+  # Optuna configuración
+  optuna:
+    n_trials: 15
+    timeout: 3600  # segundos
+    direction: "maximize"
+    
+    # Pruning
+    pruner:
+      type: "percentile"  # percentile, median, none
+      percentile: 25.0
+      n_startup_trials: 3
+      n_warmup_steps: 2
+    
+    # Sampler
+    sampler:
+      type: "tpe"  # tpe, random, cmaes
+      n_startup_trials: 5
+      seed: 42
+  
+  # KerasTuner configuración
+  kerastuner:
+    n_trials: 8
+    tuner_type: "random_search"  # random_search, bayesian, hyperband
+    objective: "val_accuracy"
+    directory: "kerastuner_results"
+    project_name: "bitcoin_nas_v2"
+    overwrite: true
+  
+  # Espacio de búsqueda
+  search_space:
+    lstm_layers:
+      type: "int"
+      min: 1
+      max: 3
+      step: 1
+    
+    lstm_units:
+      type: "categorical"
+      choices: [64, 128, 256, 512]
+    
+    use_bidirectional:
+      type: "categorical"
+      choices: [true, false]
+    
+    use_cnn:
+      type: "categorical"
+      choices: [true, false]
+    
+    cnn_filters:
+      type: "categorical"
+      choices: [32, 64, 128]
+    
+    use_attention:
+      type: "categorical"
+      choices: [true, false]
+    
+    attention_dim:
+      type: "int"
+      min: 32
+      max: 256
+      step: 32
+    
+    dense_layers:
+      type: "int"
+      min: 1
+      max: 3
+      step: 1
+    
+    dense_units:
+      type: "categorical"
+      choices: [32, 64, 128, 256]
+    
+    dropout_rate:
+      type: "float"
+      min: 0.1
+      max: 0.5
+      step: 0.05
+    
+    learning_rate:
+      type: "log_uniform"
+      min: 1e-5
+      max: 1e-2
+    
+    batch_size:
+      type: "categorical"
+      choices: [16, 32, 64, 128]
+  
+  # Métricas de evaluación
+  evaluation:
+    primary_metric: "combined_score"
+    
+    # Componentes del score combinado
+    metrics:
+      accuracy:
+        weight: 0.4
+        threshold: 0.6
+      
+      f1_score:
+        weight: 0.3
+        threshold: 0.65
+      
+      precision:
+        weight: 0.2
+        threshold: 0.6
+      
+      profit_simulation:
+        weight: 0.1
+        min_profit_pct: 0.01
+    
+    # Penalizaciones
+    penalties:
+      max_latency_ms: 100
+      latency_penalty_factor: 0.001
+      
+      max_model_size_mb: 50
+      size_penalty_factor: 0.0001
+  
+  # Configuración de backtesting para NAS
+  backtesting:
+    enabled: true
+    trading_cost_pct: 0.001  # 0.1% por operación
+    slippage_pct: 0.0005     # 0.05% slippage
+    initial_capital: 10000
+    risk_per_trade: 0.02     # 2% del capital por trade
+
+# === CONFIGURACIÓN NAS MULTI-OBJETIVO ===
+nas:
+  enabled: true
+  algorithm: "optuna_multiobjective"  # optuna_multiobjective, optuna, kerastuner
+  
+  # Configuración multi-objetivo
+  multiobjective:
+    trials: 30
+    timeout: 7200  # 2 horas
+    max_latency_ms: 100
+    min_profit_threshold: 0.01  # 1% rentabilidad mínima
+    min_accuracy: 0.55  # 55% precisión mínima
+    
+    # Pesos para score combinado
+    weights:
+      accuracy: 0.4      # 40% precisión direccional
+      profitability: 0.3  # 30% rentabilidad
+      latency: 0.2       # 20% velocidad
+      complexity: 0.1    # 10% simplicidad
+  
+  # Espacio de búsqueda expandido
+  search_space:
+    lstm_units:
+      type: "categorical"
+      choices: [64, 128, 256, 512]
+    
+    lstm_layers:
+      type: "int"
+      min: 1
+      max: 3
+    
+    dropout_rate:
+      type: "float"
+      min: 0.1
+      max: 0.5
+    
+    learning_rate:
+      type: "log_uniform"
+      min: 1e-5
+      max: 1e-2
+    
+    batch_size:
+      type: "categorical"
+      choices: [16, 32, 64, 128]
+    
+    use_attention:
+      type: "categorical"
+      choices: [true, false]
+    
+    use_cnn:
+      type: "categorical"
+      choices: [true, false]
+    
+    use_bidirectional:
+      type: "categorical"
+      choices: [true, false]
+    
+    dense_layers:
+      type: "int"
+      min: 1
+      max: 3
+    
+    dense_units:
+      type: "categorical"
+      choices: [32, 64, 128, 256]
+    
+    l1_reg:
+      type: "log_uniform"
+      min: 1e-6
+      max: 1e-2
+    
+    l2_reg:
+      type: "log_uniform"
+      min: 1e-6
+      max: 1e-2
+
+# === CONFIGURACIÓN DE PRUNING AVANZADO ===
+pruning:
+  enabled: true
+  
+  # Configuración de sparsity
+  initial_sparsity: 0.5  # 50% de parámetros eliminados inicialmente
+  final_sparsity: 0.8    # 80% de parámetros eliminados finalmente
+  
+  # Planificación
+  schedule_type: "polynomial_decay"  # polynomial_decay, constant
+  begin_step: 0
+  end_step: null  # se calcula automáticamente
+  frequency: 100
+  
+  # Fine-tuning después de pruning
+  fine_tuning:
+    enabled: true
+    epochs: 10
+    learning_rate_factor: 0.1  # LR reducido para fine-tuning
+    patience: 5
+  
+  # Evaluación post-pruning
+  evaluation:
+    enabled: true
+    max_accuracy_loss: 0.02  # máxima pérdida de accuracy aceptable (2%)
+    min_latency_improvement: 10  # mínima mejora de latencia esperada (10%)
+    
+  # Configuración avanzada
+  cooldown_seconds: 300  # tiempo antes de aplicar pruning
+  save_intermediate: true  # guardar modelos intermedios
+  
+  # Validación automática
+  auto_validation:
+    enabled: true
+    test_samples: 1000
+    profit_threshold: 0.005  # modelo podado debe mantener rentabilidad
+
+# === CONFIGURACIÓN DE TRADING ===
+trading:
+  # Parámetros de trading
+  enabled: false  # para activar trading real
+  mode: "simulation"  # simulation, paper, live
+  
+  # Gestión de riesgo
+  risk_management:
+    max_position_size_pct: 10  # 10% del capital máximo por posición
+    stop_loss_pct: 2          # 2% stop loss
+    take_profit_pct: 4        # 4% take profit
+    max_daily_trades: 50
+    max_drawdown_pct: 15      # máximo drawdown permitido
+  
+  # Costos de trading
+  costs:
+    commission_pct: 0.001    # 0.1% comisión
+    slippage_pct: 0.0005     # 0.05% slippage estimado
+    funding_rate_pct: 0.0001 # funding rate promedio
+  
+  # Señales de trading
+  signals:
+    direction_threshold: 0.65  # umbral de confianza para dirección
+    min_price_change: 0.001    # cambio mínimo de precio para operar
+    confirmation_period: 3     # períodos de confirmación
+  
+  # Configuración de exchange
+  exchange:
+    name: "binance"
+    api_key: "${BINANCE_API_KEY}"      # variable de entorno
+    api_secret: "${BINANCE_API_SECRET}" # variable de entorno
+    sandbox: true                       # usar testnet
+    
+    # Rate limiting
+    rate_limit: 1200  # requests per minute
+    retry_attempts: 3
+    retry_delay: 1
+
+# === CONFIGURACIÓN DE LOGGING ===
+logging:
+  # Nivel general
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  
+  # Formato
+  format: "%(asctime)s - %(name)s - %(levelname)s - [%(filename)s:%(lineno)d] - %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+  
+  # Archivos de log
+  files:
+    main:
+      enabled: true
+      filename: "log/main.log"
+      max_size_mb: 10
+      backup_count: 5
+      level: "INFO"
+    
+    trading:
+      enabled: true
+      filename: "log/trading.log"
+      max_size_mb: 5
+      backup_count: 3
+      level: "INFO"
+    
+    errors:
+      enabled: true
+      filename: "log/errors.log"
+      max_size_mb: 5
+      backup_count: 5
+      level: "ERROR"
+    
+    nas:
+      enabled: true
+      filename: "log/nas.log"
+      max_size_mb: 10
+      backup_count: 3
+      level: "DEBUG"
+  
+  # Logging console
+  console:
+    enabled: true
+    level: "INFO"
+    color: true
+
+# === CONFIGURACIÓN DE PATHS ===
+paths:
+  # Directorios principales
+  data_dir: "data"
+  models_dir: "models"
+  reports_dir: "reports"
+  log_dir: "log"
+  cache_dir: "cache"
+  temp_dir: "temp"
+  
+  # Archivos específicos
+  files:
+    main_model: "btc_predictor_v2.h5"
+    scaler: "feature_scaler.pkl"
+    feature_selector: "feature_selector.pkl"
+    config_backup: "config_backup.yaml"
+  
+  # Auto-creación de directorios
+  auto_create: true
+
+# === CONFIGURACIÓN DE MONITORING ===
+monitoring:
+  # Métricas del sistema
+  system_metrics:
+    enabled: true
+    interval_seconds: 30
+    metrics:
+      - "cpu_usage"
+      - "memory_usage"
+      - "gpu_usage"
+      - "disk_usage"
+  
+  # Métricas del modelo
+  model_metrics:
+    enabled: true
+    interval_seconds: 60
+    metrics:
+      - "prediction_latency"
+      - "accuracy_rolling"
+      - "profit_rolling"
+      - "drawdown_current"
+  
+  # Alertas
+  alerts:
+    enabled: true
+    channels:
+      - "console"
+      - "log"
+      # - "email"
+      # - "telegram"
+    
+    conditions:
+      high_cpu_usage:
+        threshold: 90
+        duration_seconds: 300
+      
+      low_accuracy:
+        threshold: 0.5
+        duration_seconds: 600
+      
+      high_drawdown:
+        threshold: 10
+        duration_seconds: 60
+
+# === CONFIGURACIÓN DE EXPERIMENTACIÓN ===
+experiments:
+  # Tracking de experimentos
+  tracking:
+    enabled: true
+    backend: "local"  # local, mlflow, wandb
+    experiment_name: "bitcoin_trading_v2"
+    auto_log: true
+  
+  # A/B Testing
+  ab_testing:
+    enabled: false
+    models:
+      - "model_a"
+      - "model_b"
+    traffic_split: [0.5, 0.5]
+    
+  # Hyperparameter tuning
+  hyperparameter_tuning:
+    enabled: true
+    framework: "optuna"  # optuna, hyperopt, ray_tune
+    max_trials: 100
+    timeout_hours: 24
+
+# === CONFIGURACIÓN DE DEPLOYMENT ===
+deployment:
+  # Ambiente
+  environment: "development"  # development, staging, production
+  
+  # Configuración del servidor
+  server:
+    host: "0.0.0.0"
+    port: 8000
+    workers: 1
+    debug: true
+  
+  # Docker
+  docker:
+    enabled: false
+    image_name: "bitcoin-trading-ai"
+    tag: "v2.1.0"
+  
+  # Scaling
+  scaling:
+    auto_scale: false
+    min_instances: 1
+    max_instances: 3
+    cpu_threshold: 70
+
+# === CONFIGURACIÓN DE BACKUP ===
+backup:
+  # Backup automático
+  enabled: true
+  frequency: "daily"  # hourly, daily, weekly
+  retention_days: 30
+  
+  # Qué hacer backup
+  include:
+    - "models"
+    - "reports" 
+    - "log"
+    - "config.yaml"
+  
+  # Destino del backup
+  destination:
+    type: "local"  # local, s3, gcs
+    path: "backups"
+
+# === CONFIGURACIÓN DE SEGURIDAD ===
+security:
+  # Encriptación
+  encryption:
+    enabled: false
+    algorithm: "AES-256"
+    key_source: "environment"  # environment, file, key_management
+  
+  # API Keys (usar variables de entorno)
+  api_keys:
+    encrypt_stored_keys: true
+    key_rotation_days: 90
+  
+  # Rate limiting
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 60
+    burst_size: 10
+
+# === METADATA ===
+metadata:
+  config_version: "2.1.0"
+  last_updated: "2025-06-02T01:00:00Z"
+  compatible_system_versions: ["2.0.0", "2.1.0"]
+  schema_validation: true
+  
+  # Checksums para validación de integridad
+  checksums:
+    config_checksum: null  # se calcula automáticamente
+    model_checksum: null   # se actualiza al entrenar
+  
+  # Tags para organización
+  tags:
+    - "bitcoin"
+    - "trading"
+    - "deep_learning"
+    - "nas"
+    - "production_ready"
+
+# === CONFIGURACIÓN NAS MULTI-OBJETIVO ===
+nas:
+  enabled: true
+  algorithm: "optuna_multiobjective"  # optuna_multiobjective, optuna, kerastuner
+  
+  # Configuración multi-objetivo
+  multiobjective:
+    trials: 30
+    timeout: 7200  # 2 horas
+    max_latency_ms: 100
+    min_profit_threshold: 0.01  # 1% rentabilidad mínima
+    min_accuracy: 0.55  # 55% precisión mínima
+    
+    # Pesos para score combinado
+    weights:
+      accuracy: 0.4      # 40% precisión direccional
+      profitability: 0.3  # 30% rentabilidad
+      latency: 0.2       # 20% velocidad
+      complexity: 0.1    # 10% simplicidad
+  
+  # Espacio de búsqueda expandido
+  search_space:
+    lstm_units:
+      type: "categorical"
+      choices: [64, 128, 256, 512]
+    
+    lstm_layers:
+      type: "int"
+      min: 1
+      max: 3
+    
+    dropout_rate:
+      type: "float"
+      min: 0.1
+      max: 0.5
+    
+    learning_rate:
+      type: "log_uniform"
+      min: 1e-5
+      max: 1e-2
+    
+    batch_size:
+      type: "categorical"
+      choices: [16, 32, 64, 128]
+    
+    use_attention:
+      type: "categorical"
+      choices: [true, false]
+    
+    use_cnn:
+      type: "categorical"
+      choices: [true, false]
+    
+    use_bidirectional:
+      type: "categorical"
+      choices: [true, false]
+    
+    dense_layers:
+      type: "int"
+      min: 1
+      max: 3
+    
+    dense_units:
+      type: "categorical"
+      choices: [32, 64, 128, 256]
+    
+    l1_reg:
+      type: "log_uniform"
+      min: 1e-6
+      max: 1e-2
+    
+    l2_reg:
+      type: "log_uniform"
+      min: 1e-6
+      max: 1e-2
+
+# === CONFIGURACIÓN DE PRUNING AVANZADO ===
+pruning:
+  enabled: true
+  
+  # Configuración de sparsity
+  initial_sparsity: 0.5  # 50% de parámetros eliminados inicialmente
+  final_sparsity: 0.8    # 80% de parámetros eliminados finalmente
+  
+  # Planificación
+  schedule_type: "polynomial_decay"  # polynomial_decay, constant
+  begin_step: 0
+  end_step: null  # se calcula automáticamente
+  frequency: 100
+  
+  # Fine-tuning después de pruning
+  fine_tuning:
+    enabled: true
+    epochs: 10
+    learning_rate_factor: 0.1  # LR reducido para fine-tuning
+    patience: 5
+  
+  # Evaluación post-pruning
+  evaluation:
+    enabled: true
+    max_accuracy_loss: 0.02  # máxima pérdida de accuracy aceptable (2%)
+    min_latency_improvement: 10  # mínima mejora de latencia esperada (10%)
+    
+  # Configuración avanzada
+  cooldown_seconds: 300  # tiempo antes de aplicar pruning
+  save_intermediate: true  # guardar modelos intermedios
+  
+  # Validación automática
+  auto_validation:
+    enabled: true
+    test_samples: 1000
+    profit_threshold: 0.005  # modelo podado debe mantener rentabilidad
+
+# === CONFIGURACIÓN DE SIMULACIÓN DE TRADING ===
+trading_simulation:
+  enabled: true
+  
+  # Costos de trading realistas
+  costs:
+    commission_pct: 0.001    # 0.1% comisión por trade
+    slippage_pct: 0.0005     # 0.05% slippage promedio
+    funding_rate_pct: 0.0001 # funding rate promedio (futures)
+  
+  # Parámetros de simulación
+  simulation:
+    initial_capital: 10000   # capital inicial para simulación
+    max_position_size: 0.1   # máximo 10% del capital por posición
+    stop_loss_pct: 0.02      # 2% stop loss
+    take_profit_pct: 0.04    # 4% take profit
+    
+  # Métricas avanzadas
+  metrics:
+    track_drawdown: true
+    track_sharpe_ratio: true
+    track_profit_factor: true
+    track_win_rate: true
+    min_trades_for_validation: 50
+
+# === CONFIGURACIÓN DE SELECCIÓN ADAPTATIVA DE MODELOS ===
+adaptive_models:
+  enabled: true
+  
+  # Contextos de mercado
+  market_contexts:
+    high_volatility:
+      threshold: 0.05  # volatilidad > 5%
+      model_preference: "robust_lstm"
+      
+    low_volatility:
+      threshold: 0.02  # volatilidad < 2%
+      model_preference: "precision_lstm"
+      
+    high_manipulation:
+      detection_enabled: true
+      threshold: 0.1   # score de manipulación > 10%
+      model_preference: "resistant_lstm"
+  
+  # Modelos especializados
+  specialized_models:
+    default_model: "btc_predictor_multitask_lstm.h5"
+    high_volatility_model: "btc_predictor_robust.h5"
+    precision_model: "btc_predictor_precision.h5"
+    resistant_model: "btc_predictor_resistant.h5"
+  
+  # Configuración de switching
+  model_switching:
+    evaluation_window: 100   # evaluar cada 100 predicciones
+    min_confidence_diff: 0.1 # diferencia mínima para switch
+    cooldown_minutes: 30     # cooldown entre switches
+
+# === CONFIGURACIÓN DE PIPELINE DE ENTRENAMIENTO ===
+training_pipeline:
+  enabled: true
+  
+  # Pasos del pipeline
+  steps:
+    - name: "train_base_model"
+      enabled: true
+      timeout_minutes: 60
+      
+    - name: "apply_nas"
+      enabled: true
+      timeout_minutes: 120
+      depends_on: ["train_base_model"]
+      
+    - name: "apply_pruning"
+      enabled: true
+      timeout_minutes: 30
+      depends_on: ["apply_nas"]
+      
+    - name: "evaluate_models"
+      enabled: true
+      timeout_minutes: 15
+      depends_on: ["apply_pruning"]
+      
+    - name: "trading_simulation"
+      enabled: true
+      timeout_minutes: 20
+      depends_on: ["evaluate_models"]
+  
+  # Configuración de pipeline
+  pipeline:
+    parallel_execution: false  # ejecutar steps secuencialmente
+    continue_on_error: false   # parar en errores
+    save_intermediate: true    # guardar resultados intermedios
+    auto_cleanup: true         # limpiar archivos temporales
+
+# === CONFIGURACIÓN AVANZADA DE OPTIMIZACIÓN ===
+optimization_advanced:
+  # NAS Multi-Objetivo
+  nas_multiobjective:
+    enabled: true
+    trials: 50
+    timeout_hours: 4
+    objectives:
+      - name: "accuracy"
+        weight: 0.4
+        direction: "maximize"
+        threshold: 0.65
+      - name: "profit_score"
+        weight: 0.4
+        direction: "maximize"
+        threshold: 0.01
+      - name: "latency"
+        weight: 0.2
+        direction: "minimize"
+        threshold: 100  # ms
+    
+    # Configuración del sampler
+    sampler:
+      type: "nsgaii"  # nsga2, tpe, random
+      population_size: 50
+      mutation_prob: 0.1
+      crossover_prob: 0.9
+    
+    # Espacio de búsqueda expandido
+    search_space:
+      lstm_units: [64, 128, 256, 512]
+      lstm_layers: [1, 2, 3]
+      dropout_rate: [0.1, 0.2, 0.3, 0.4, 0.5]
+      learning_rate: [1e-5, 1e-4, 1e-3, 1e-2]
+      batch_size: [16, 32, 64, 128]
+      use_attention: [true, false]
+      use_cnn: [true, false]
+      cnn_filters: [32, 64, 128]
+      attention_dim: [64, 128, 256]
+
+  # Pruning Avanzado
+  pruning_advanced:
+    enabled: true
+    
+    # Configuración de sparsity escalonada
+    sparsity_schedule:
+      initial: 0.0
+      intermediate: [0.2, 0.4, 0.6]
+      final: 0.8
+      steps_per_level: 200
+    
+    # Fine-tuning post-pruning
+    fine_tuning:
+      enabled: true
+      epochs: 15
+      learning_rate_factor: 0.1
+      patience: 5
+      early_stopping: true
+    
+    # Validación de calidad
+    quality_validation:
+      enabled: true
+      max_accuracy_loss: 0.03  # 3% máximo
+      min_latency_improvement: 15  # 15% mínimo
+      test_samples: 2000
+    
+    # Pruning estructurado
+    structured_pruning:
+      enabled: false  # experimental
+      target_channels: 0.5  # eliminar 50% de canales
+      importance_metric: "l2_norm"  # l2_norm, gradient, activation
+
+  # Simulación de Trading Avanzada
+  trading_simulation_advanced:
+    enabled: true
+    
+    # Parámetros de mercado realistas
+    market_conditions:
+      volatility_regimes: [0.01, 0.03, 0.06]  # baja, media, alta
+      regime_probabilities: [0.6, 0.3, 0.1]
+      trend_persistence: 0.7  # probabilidad de continuar tendencia
+      news_impact_frequency: 0.05  # 5% de probabilidad por período
+    
+    # Costos detallados
+    detailed_costs:
+      maker_fee: 0.0008  # 0.08%
+      taker_fee: 0.001   # 0.1%
+      slippage_model: "square_root"  # linear, square_root, exponential
+      slippage_coefficient: 0.0001
+      funding_rate_annual: 0.036  # 3.6% anual
+    
+    # Gestión de riesgo avanzada
+    advanced_risk_management:
+      position_sizing: "kelly_criterion"  # fixed, kelly_criterion, volatility_adjusted
+      stop_loss_dynamic: true
+      stop_loss_atr_multiplier: 2.0
+      take_profit_risk_reward: 2.0  # ratio 2:1
+      max_correlation_exposure: 0.7  # máximo 70% en posiciones correlacionadas
+    
+    # Métricas de evaluación extendidas
+    extended_metrics:
+      calculate_var: true  # Value at Risk
+      var_confidence: 0.95
+      calculate_cvar: true  # Conditional VaR
+      calculate_calmar: true  # Calmar ratio
+      rolling_window_days: 30
+
+# === CONFIGURACIÓN DE MODELOS CONTEXTUALES ===
+contextual_models:
+  enabled: true
+  
+  # Modelos especializados por condición de mercado
+  specialized_models:
+    high_volatility:
+      enabled: true
+      model_path: "models/btc_predictor_high_vol.h5"
+      volatility_threshold: 0.05
+      features: ["volatility", "atr", "bollinger_width"]
+    
+    low_volatility:
+      enabled: true
+      model_path: "models/btc_predictor_low_vol.h5"
+      volatility_threshold: 0.02
+      features: ["trend", "momentum", "volume"]
+    
+    trending_market:
+      enabled: true
+      model_path: "models/btc_predictor_trend.h5"
+      trend_threshold: 0.7
+      features: ["ema_ratio", "momentum", "macd_signal"]
+    
+    sideways_market:
+      enabled: true
+      model_path: "models/btc_predictor_sideways.h5"
+      trend_threshold: 0.3
+      features: ["rsi", "bollinger_bands", "support_resistance"]
+    
+    manipulation_resistant:
+      enabled: true
+      model_path: "models/btc_predictor_resistant.h5"
+      manipulation_threshold: 0.1
+      features: ["volume_profile", "order_flow", "microstructure"]
+  
+  # Selección dinámica de modelos
+  model_selection:
+    algorithm: "ensemble_voting"  # single_best, ensemble_voting, confidence_weighted
+    evaluation_window: 200  # ventana para evaluar performance
+    switch_threshold: 0.05  # diferencia mínima para cambiar modelo
+    cooldown_periods: 10    # períodos de cooldown entre switches
+    
+    # Pesos para votación en ensemble
+    ensemble_weights:
+      accuracy: 0.4
+      recent_performance: 0.3
+      stability: 0.2
+      latency: 0.1
+
+# === CONFIGURACIÓN DE EXPORTACIÓN ===
+export:
+  # Exportación a ONNX
+  onnx:
+    enabled: true
+    opset_version: 11
+    optimize_model: true
+    quantization: "int8"  # int8, int16, float16, none
+    
+  # Exportación a TensorFlow Lite
+  tflite:
+    enabled: true
+    optimization: "default"  # default, size, latency
+    quantization: "dynamic"   # dynamic, int8, float16
+    
+  # Exportación a TensorRT
+  tensorrt:
+    enabled: false  # requiere GPU NVIDIA
+    precision: "fp16"  # fp32, fp16, int8
+    max_batch_size: 32
+
+# === CONFIGURACIÓN DE BENCHMARKING ===
+benchmarking:
+  enabled: true
+  
+  # Latencia
+  latency_benchmarks:
+    enabled: true
+    num_runs: 100
+    warmup_runs: 10
+    batch_sizes: [1, 8, 16, 32]
+    
+  # Throughput
+  throughput_benchmarks:
+    enabled: true
+    duration_seconds: 60
+    concurrent_requests: [1, 4, 8, 16]
+    
+  # Memoria
+  memory_benchmarks:
+    enabled: true
+    track_gpu_memory: true
+    track_cpu_memory: true
+    memory_profiling: true
+    
+  # Resultados
+  results:
+    save_to_file: true
+    file_path: "reports/benchmark_results.json"
+    compare_with_baseline: true
+    baseline_file: "reports/baseline_benchmark.json"
+
+# === CONFIGURACIÓN DE VALIDACIÓN CRUZADA TEMPORAL ===
+temporal_validation:
+  enabled: true
+  
+  # Configuración de splits temporales
+  time_series_splits:
+    method: "expanding_window"  # expanding_window, sliding_window, purged_cv
+    n_splits: 5
+    test_size_days: 7
+    gap_days: 1  # gap entre train y test para evitar data leakage
+    
+  # Validación con walk-forward
+  walk_forward:
+    enabled: true
+    window_size_days: 30
+    step_size_days: 7
+    refit_frequency: "weekly"  # daily, weekly, monthly
+    
+  # Métricas por período
+  temporal_metrics:
+    track_by_period: true
+    periods: ["daily", "weekly", "monthly"]
+    rolling_metrics: true
+    rolling_window: 30
+
+# === CONFIGURACIÓN DE ALERTAS AVANZADAS ===
+alerts_advanced:
+  enabled: true
+  
+  # Alertas de modelo
+  model_alerts:
+    accuracy_degradation:
+      enabled: true
+      threshold: 0.05  # alerta si accuracy baja 5%
+      window_size: 100
+      
+    latency_spike:
+      enabled: true
+      threshold: 200  # ms
+      consecutive_violations: 3
+      
+    prediction_anomaly:
+      enabled: true
+      z_score_threshold: 3.0
+      detection_method: "isolation_forest"
+  
+  # Alertas de trading
+  trading_alerts:
+    drawdown_alert:
+      enabled: true
+      threshold: 0.1  # 10% drawdown
+      
+    profit_target:
+      enabled: true
+      daily_target: 0.02  # 2% daily profit
+      
+    risk_limit:
+      enabled: true
+      position_size_limit: 0.2  # 20% del capital
+  
+  # Canales de notificación
+  notification_channels:
+    console:
+      enabled: true
+      level: "WARNING"
+      
+    file:
+      enabled: true
+      file_path: "log/alerts.log"
+      
+    email:
+      enabled: false
+      smtp_server: "smtp.gmail.com"
+      smtp_port: 587
+      recipients: []
+      
+    webhook:
+      enabled: false
+      url: ""
+      headers: {}
+
+# === CONFIGURACIÓN DE MÉTRICAS PERSONALIZADAS ===
+custom_metrics:
+  enabled: true
+  
+  # Métricas de trading específicas
+  trading_metrics:
+    profit_factor:
+      enabled: true
+      calculation: "gross_profit / gross_loss"
+      
+    expectancy:
+      enabled: true
+      calculation: "(win_rate * avg_win) - (loss_rate * avg_loss)"
+      
+    recovery_factor:
+      enabled: true
+      calculation: "net_profit / max_drawdown"
+      
+    profit_per_day:
+      enabled: true
+      calculation: "total_profit / trading_days"
+  
+  # Métricas de modelo
+  model_metrics:
+    directional_accuracy:
+      enabled: true
+      calculation: "correct_directions / total_predictions"
+      
+    profit_correlation:
+      enabled: true
+      calculation: "correlation(predictions, actual_profits)"
+      
+    prediction_stability:
+      enabled: true
+      calculation: "std(recent_predictions) / mean(recent_predictions)"
+  
+  # Métricas de sistema
+  system_metrics:
+    uptime_percentage:
+      enabled: true
+      calculation: "uptime_hours / total_hours"
+      
+    error_rate:
+      enabled: true
+      calculation: "errors / total_operations"
+      
+    resource_efficiency:
+      enabled: true
+      calculation: "predictions_per_second / cpu_usage"
+
+# === CONFIGURACIÓN DE CACHE ===
+cache:
+  enabled: true
+  
+  # Cache de predicciones
+  predictions:
+    enabled: true
+    ttl_seconds: 300  # 5 minutos
+    max_size: 1000
+    
+  # Cache de features
+  features:
+    enabled: true
+    ttl_seconds: 600  # 10 minutos
+    max_size: 500
+    
+  # Cache de datos de mercado
+  market_data:
+    enabled: true
+    ttl_seconds: 60   # 1 minuto
+    max_size: 2000
+    
+  # Configuración de backend
+  backend:
+    type: "memory"  # memory, redis, memcached
+    redis_url: "redis://localhost:6379/0"
+    serialization: "pickle"  # pickle, json, msgpack
+
+# === CONFIGURACIÓN DE DEBUGGING ===
+debugging:
+  enabled: true
+  
+  # Profiling
+  profiling:
+    enabled: false  # solo para debugging
+    profile_training: false
+    profile_inference: false
+    output_dir: "debug/profiles"
+    
+  # Logging detallado
+  detailed_logging:
+    enabled: false  # solo para debugging
+    log_predictions: false
+    log_features: false
+    log_model_weights: false
+    
+  # Visualizaciones de debug
+  debug_plots:
+    enabled: false
+    save_prediction_plots: false
+    save_feature_plots: false
+    save_loss_plots: false
+    output_dir: "debug/plots"
+
+# === CONFIGURACIÓN DE TESTING ===
+testing:
+  enabled: true
+  
+  # Tests unitarios
+  unit_tests:
+    enabled: true
+    test_data_generation: true
+    test_model_loading: true
+    test_prediction_pipeline: true
+    
+  # Tests de integración
+  integration_tests:
+    enabled: true
+    test_end_to_end: true
+    test_api_endpoints: true
+    test_data_flow: true
+    
+  # Tests de rendimiento
+  performance_tests:
+    enabled: true
+    max_prediction_latency_ms: 100
+    min_throughput_per_second: 10
+    max_memory_usage_mb: 500
+    
+  # Mock data para testing
+  mock_data:
+    enabled: true
+    generate_synthetic: true
+    use_historical_subset: true
+    data_size: 1000
+
+# === CONFIGURACIÓN FINAL DEL SISTEMA ===
+system_final:
+  # Información de versión
+  version_info:
+    major: 2
+    minor: 1
+    patch: 0
+    build: "20250602"
+    
+  # Configuraciones de producción
+  production:
+    health_check_interval: 30
+    auto_restart_on_error: true
+    max_restart_attempts: 3
+    graceful_shutdown_timeout: 30
+    
+  # Configuraciones de desarrollo
+  development:
+    hot_reload: true
+    debug_mode: true
+    verbose_logging: true
+    skip_validation: false
+    
+  # Límites del sistema
+  limits:
+    max_memory_usage_gb: 8
+    max_cpu_usage_percent: 80
+    max_disk_usage_gb: 10
+    max_concurrent_predictions: 100
