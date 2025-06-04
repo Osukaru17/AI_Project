@@ -1,0 +1,613 @@
+{
+  "timestamp": "2025-05-28T20:58:47.652238",
+  "optimization_type": "comprehensive",
+  "results": {
+    "trading": {
+      "best_params": {
+        "min_confidence": 0.6,
+        "trade_amount": 0.001,
+        "max_daily_trades": 100,
+        "stop_loss": 0.01,
+        "take_profit": 0.01
+      },
+      "best_score": 0.6481481481481481,
+      "total_evaluations": 2400,
+      "history": [
+        {
+          "params": {
+            "min_confidence": 0.8,
+            "trade_amount": 0.02,
+            "max_daily_trades": 100,
+            "stop_loss": 0.03,
+            "take_profit": 0.01
+          },
+          "score": 0.5555555555555556,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "min_confidence": 0.8,
+            "trade_amount": 0.02,
+            "max_daily_trades": 100,
+            "stop_loss": 0.03,
+            "take_profit": 0.015
+          },
+          "score": 0.5555555555555556,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "min_confidence": 0.8,
+            "trade_amount": 0.02,
+            "max_daily_trades": 100,
+            "stop_loss": 0.03,
+            "take_profit": 0.02
+          },
+          "score": 0.5555555555555556,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "min_confidence": 0.8,
+            "trade_amount": 0.02,
+            "max_daily_trades": 100,
+            "stop_loss": 0.03,
+            "take_profit": 0.03
+          },
+          "score": 0.5555555555555556,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "min_confidence": 0.8,
+            "trade_amount": 0.02,
+            "max_daily_trades": 100,
+            "stop_loss": 0.03,
+            "take_profit": 0.05
+          },
+          "score": 0.5555555555555556,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "min_confidence": 0.8,
+            "trade_amount": 0.02,
+            "max_daily_trades": 100,
+            "stop_loss": 0.05,
+            "take_profit": 0.01
+          },
+          "score": 0.5555555555555556,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "min_confidence": 0.8,
+            "trade_amount": 0.02,
+            "max_daily_trades": 100,
+            "stop_loss": 0.05,
+            "take_profit": 0.015
+          },
+          "score": 0.5555555555555556,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "min_confidence": 0.8,
+            "trade_amount": 0.02,
+            "max_daily_trades": 100,
+            "stop_loss": 0.05,
+            "take_profit": 0.02
+          },
+          "score": 0.5555555555555556,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "min_confidence": 0.8,
+            "trade_amount": 0.02,
+            "max_daily_trades": 100,
+            "stop_loss": 0.05,
+            "take_profit": 0.03
+          },
+          "score": 0.5555555555555556,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "min_confidence": 0.8,
+            "trade_amount": 0.02,
+            "max_daily_trades": 100,
+            "stop_loss": 0.05,
+            "take_profit": 0.05
+          },
+          "score": 0.5555555555555556,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        }
+      ]
+    },
+    "model": {
+      "best_params": {
+        "sequence_length": 48,
+        "batch_size": 16,
+        "learning_rate": 0.0001,
+        "dropout_rate": 0.2
+      },
+      "best_score": 0.75,
+      "total_evaluations": 36,
+      "history": [
+        {
+          "params": {
+            "sequence_length": 96,
+            "batch_size": 32,
+            "learning_rate": 0.0001,
+            "dropout_rate": 0.3
+          },
+          "score": 0.75,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "sequence_length": 96,
+            "batch_size": 32,
+            "learning_rate": 0.0005,
+            "dropout_rate": 0.2
+          },
+          "score": 0.75,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "sequence_length": 96,
+            "batch_size": 32,
+            "learning_rate": 0.0005,
+            "dropout_rate": 0.3
+          },
+          "score": 0.75,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "sequence_length": 96,
+            "batch_size": 32,
+            "learning_rate": 0.001,
+            "dropout_rate": 0.2
+          },
+          "score": 0.75,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "sequence_length": 96,
+            "batch_size": 32,
+            "learning_rate": 0.001,
+            "dropout_rate": 0.3
+          },
+          "score": 0.75,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        }
+      ]
+    },
+    "features": {
+      "best_params": {
+        "rsi_periods": [
+          14
+        ],
+        "ma_periods": [
+          20,
+          50
+        ],
+        "volatility_windows": [
+          5,
+          20
+        ],
+        "use_volume_features": true,
+        "use_technical_indicators": true
+      },
+      "best_score": 0.75,
+      "total_evaluations": 144,
+      "history": [
+        {
+          "params": {
+            "rsi_periods": [
+              7,
+              14,
+              21
+            ],
+            "ma_periods": [
+              20,
+              50,
+              100,
+              200
+            ],
+            "volatility_windows": [
+              5,
+              20
+            ],
+            "use_volume_features": false,
+            "use_technical_indicators": true
+          },
+          "score": 0.7,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "rsi_periods": [
+              7,
+              14,
+              21
+            ],
+            "ma_periods": [
+              20,
+              50,
+              100,
+              200
+            ],
+            "volatility_windows": [
+              5,
+              20
+            ],
+            "use_volume_features": false,
+            "use_technical_indicators": false
+          },
+          "score": 0.6,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "rsi_periods": [
+              7,
+              14,
+              21
+            ],
+            "ma_periods": [
+              20,
+              50,
+              100,
+              200
+            ],
+            "volatility_windows": [
+              10,
+              20,
+              60
+            ],
+            "use_volume_features": true,
+            "use_technical_indicators": true
+          },
+          "score": 0.75,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "rsi_periods": [
+              7,
+              14,
+              21
+            ],
+            "ma_periods": [
+              20,
+              50,
+              100,
+              200
+            ],
+            "volatility_windows": [
+              10,
+              20,
+              60
+            ],
+            "use_volume_features": true,
+            "use_technical_indicators": false
+          },
+          "score": 0.65,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "rsi_periods": [
+              7,
+              14,
+              21
+            ],
+            "ma_periods": [
+              20,
+              50,
+              100,
+              200
+            ],
+            "volatility_windows": [
+              10,
+              20,
+              60
+            ],
+            "use_volume_features": false,
+            "use_technical_indicators": true
+          },
+          "score": 0.7,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "rsi_periods": [
+              7,
+              14,
+              21
+            ],
+            "ma_periods": [
+              20,
+              50,
+              100,
+              200
+            ],
+            "volatility_windows": [
+              10,
+              20,
+              60
+            ],
+            "use_volume_features": false,
+            "use_technical_indicators": false
+          },
+          "score": 0.6,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "rsi_periods": [
+              7,
+              14,
+              21
+            ],
+            "ma_periods": [
+              20,
+              50,
+              100,
+              200
+            ],
+            "volatility_windows": [
+              5,
+              10,
+              20,
+              60
+            ],
+            "use_volume_features": true,
+            "use_technical_indicators": true
+          },
+          "score": 0.74,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "rsi_periods": [
+              7,
+              14,
+              21
+            ],
+            "ma_periods": [
+              20,
+              50,
+              100,
+              200
+            ],
+            "volatility_windows": [
+              5,
+              10,
+              20,
+              60
+            ],
+            "use_volume_features": true,
+            "use_technical_indicators": false
+          },
+          "score": 0.64,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "rsi_periods": [
+              7,
+              14,
+              21
+            ],
+            "ma_periods": [
+              20,
+              50,
+              100,
+              200
+            ],
+            "volatility_windows": [
+              5,
+              10,
+              20,
+              60
+            ],
+            "use_volume_features": false,
+            "use_technical_indicators": true
+          },
+          "score": 0.69,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        },
+        {
+          "params": {
+            "rsi_periods": [
+              7,
+              14,
+              21
+            ],
+            "ma_periods": [
+              20,
+              50,
+              100,
+              200
+            ],
+            "volatility_windows": [
+              5,
+              10,
+              20,
+              60
+            ],
+            "use_volume_features": false,
+            "use_technical_indicators": false
+          },
+          "score": 0.59,
+          "timestamp": "2025-05-28T20:58:47.732294"
+        }
+      ]
+    },
+    "optuna": {
+      "best_params": {
+        "min_confidence": 0.6123620356542088,
+        "trade_amount": 0.019063571821788406,
+        "max_daily_trades": 76,
+        "sequence_length": 48,
+        "learning_rate": 0.005399484409787433,
+        "dropout_rate": 0.3803345035229626
+      },
+      "best_score": 0.6888888888888889,
+      "n_trials": 50,
+      "optimization_history": [
+        {
+          "trial": 40,
+          "value": 0.6627906976744187,
+          "params": {
+            "min_confidence": 0.6656054842647999,
+            "trade_amount": 0.007075777663534219,
+            "max_daily_trades": 50,
+            "sequence_length": 120,
+            "learning_rate": 0.00133639218239498,
+            "dropout_rate": 0.3540547320039875
+          }
+        },
+        {
+          "trial": 41,
+          "value": 0.6888888888888889,
+          "params": {
+            "min_confidence": 0.6111956198202576,
+            "trade_amount": 0.006255671660720353,
+            "max_daily_trades": 59,
+            "sequence_length": 72,
+            "learning_rate": 0.0006630506658035215,
+            "dropout_rate": 0.4467978102186154
+          }
+        },
+        {
+          "trial": 42,
+          "value": 0.6818181818181819,
+          "params": {
+            "min_confidence": 0.594294839088913,
+            "trade_amount": 0.004276164589396992,
+            "max_daily_trades": 64,
+            "sequence_length": 72,
+            "learning_rate": 0.0005131395381174529,
+            "dropout_rate": 0.4221405061817758
+          }
+        },
+        {
+          "trial": 43,
+          "value": 0.6888888888888889,
+          "params": {
+            "min_confidence": 0.6094122552425957,
+            "trade_amount": 0.0026771314014011395,
+            "max_daily_trades": 70,
+            "sequence_length": 72,
+            "learning_rate": 0.0002861474549218803,
+            "dropout_rate": 0.38778561317688043
+          }
+        },
+        {
+          "trial": 44,
+          "value": 0.6764705882352942,
+          "params": {
+            "min_confidence": 0.6275348033438318,
+            "trade_amount": 0.0064134456625936555,
+            "max_daily_trades": 76,
+            "sequence_length": 72,
+            "learning_rate": 0.0004382059168176274,
+            "dropout_rate": 0.40485455345077576
+          }
+        },
+        {
+          "trial": 45,
+          "value": 0.6762711864406781,
+          "params": {
+            "min_confidence": 0.5723606550311686,
+            "trade_amount": 0.003444843476405683,
+            "max_daily_trades": 85,
+            "sequence_length": 72,
+            "learning_rate": 0.005424238695226362,
+            "dropout_rate": 0.4581822705778524
+          }
+        },
+        {
+          "trial": 46,
+          "value": 0.6795918367346939,
+          "params": {
+            "min_confidence": 0.6393269115069973,
+            "trade_amount": 0.005418015241080052,
+            "max_daily_trades": 51,
+            "sequence_length": 48,
+            "learning_rate": 0.007469637859405795,
+            "dropout_rate": 0.3661594666364181
+          }
+        },
+        {
+          "trial": 47,
+          "value": 0.6705882352941177,
+          "params": {
+            "min_confidence": 0.5450818974544974,
+            "trade_amount": 0.009826108677039357,
+            "max_daily_trades": 92,
+            "sequence_length": 72,
+            "learning_rate": 0.0010622085582885183,
+            "dropout_rate": 0.4041904966310235
+          }
+        },
+        {
+          "trial": 48,
+          "value": 0.6857142857142857,
+          "params": {
+            "min_confidence": 0.5850758265851659,
+            "trade_amount": 0.007431196777277367,
+            "max_daily_trades": 61,
+            "sequence_length": 48,
+            "learning_rate": 0.002363520142015396,
+            "dropout_rate": 0.3342634651319054
+          }
+        },
+        {
+          "trial": 49,
+          "value": 0.651219512195122,
+          "params": {
+            "min_confidence": 0.6800665596844856,
+            "trade_amount": 0.019400700763373434,
+            "max_daily_trades": 67,
+            "sequence_length": 120,
+            "learning_rate": 0.0032407921043833233,
+            "dropout_rate": 0.43701052418144315
+          }
+        }
+      ]
+    }
+  },
+  "combined_score": 0.7031481481481482,
+  "best_configuration": {
+    "min_confidence": 0.6123620356542088,
+    "trade_amount": 0.019063571821788406,
+    "max_daily_trades": 76,
+    "stop_loss": 0.01,
+    "take_profit": 0.01,
+    "sequence_length": 48,
+    "batch_size": 16,
+    "learning_rate": 0.005399484409787433,
+    "dropout_rate": 0.3803345035229626,
+    "rsi_periods": [
+      14
+    ],
+    "ma_periods": [
+      20,
+      50
+    ],
+    "volatility_windows": [
+      5,
+      20
+    ],
+    "use_volume_features": true,
+    "use_technical_indicators": true
+  }
+}

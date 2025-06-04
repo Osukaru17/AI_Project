@@ -1,0 +1,48 @@
+{
+  "timestamp": "2025-05-28T20:58:54.420716",
+  "system_status": {
+    "config_loaded": true,
+    "advanced_components": true,
+    "models_trained": true,
+    "system_ready": true
+  },
+  "component_health": {
+    "healthy_components": 6,
+    "total_components": 6,
+    "score": 1.0,
+    "details": {
+      "config_manager": true,
+      "model_evaluator": true,
+      "predictor_factory": true,
+      "data_validator": true,
+      "metrics_collector": true,
+      "logging_system": true
+    }
+  },
+  "integration_status": {
+    "passed_checks": 3,
+    "total_checks": 3,
+    "score": 1.0
+  },
+  "performance_metrics": {
+    "score": 0.5,
+    "criteria_met": 2,
+    "total_criteria": 4,
+    "status": {
+      "uptime_hours": 7.397222222222222e-07,
+      "predictions_made": 0,
+      "trades_executed": 0,
+      "success_rate": 0.0,
+      "total_pnl": 0.0,
+      "is_collecting": true,
+      "metrics_count": 14
+    }
+  },
+  "environment_info": {
+    "config_manager_available": true,
+    "model_evaluator_available": true,
+    "predictor_factory_available": true,
+    "data_validator_available": true
+  },
+  "metrics_export": "reports\\metrics_export_20250528_205854.json"
+}

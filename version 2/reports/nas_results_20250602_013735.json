@@ -1,0 +1,37 @@
+{
+    "timestamp": "2025-06-02T01:37:35.183939",
+    "nas_type": "optuna_kerastuner",
+    "best_architecture": {
+        "lstm_layers": 2,
+        "lstm_units": 64,
+        "use_cnn": true,
+        "use_attention": false,
+        "dense_layers": 2,
+        "dense_units": 128,
+        "dropout_rate": 0.4497327922401265,
+        "learning_rate": 4.335281794951564e-05,
+        "l2_reg": 5.337032762603957e-06
+    },
+    "final_metrics": {
+        "accuracy": 0.5,
+        "f1_score": 0.5,
+        "latency_ms": 100.0,
+        "test_samples": 100
+    },
+    "feature_columns": [
+        "close",
+        "volume",
+        "rsi",
+        "macd",
+        "macd_signal",
+        "macd_histogram",
+        "bb_width",
+        "bb_position",
+        "volatility",
+        "momentum_5",
+        "momentum_10",
+        "volume_ratio",
+        "price_sma20_ratio",
+        "price_sma50_ratio"
+    ]
+}

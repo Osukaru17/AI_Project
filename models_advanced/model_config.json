@@ -1,0 +1,28 @@
+{
+    "created_at": "2025-05-28 22:24:52",
+    "tensorflow_version": "2.19.0",
+    "model_type": "lstm_sequential",
+    "input_shape": [
+        60,
+        10
+    ],
+    "features": [
+        "close",
+        "volume",
+        "rsi",
+        "bollinger_width",
+        "volatility",
+        "sma_20",
+        "ema_12",
+        "momentum",
+        "volatility_ratio",
+        "trend"
+    ],
+    "training_samples": 2000,
+    "metrics": [
+        "mse",
+        "mae"
+    ],
+    "optimizer": "adam",
+    "loss": "mse"
+}

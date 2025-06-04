@@ -1,0 +1,46 @@
+{
+    "timestamp": "2025-05-29T16:05:38.360021",
+    "evaluation_config": {
+        "samples_total": 1000,
+        "samples_clean": 1000,
+        "outliers_removed": 0,
+        "sequence_length": 72,
+        "features": 5
+    },
+    "model_info": {
+        "input_shape": [
+            null,
+            72,
+            5
+        ],
+        "output_shape": [
+            null,
+            1
+        ],
+        "total_params": 133383
+    },
+    "regression_metrics": {
+        "r2_score": -93.9891938081852,
+        "r2_interpretation": "MUY POBRE (Overfitting)",
+        "mae_normalized": 0.5772950786675671,
+        "mae_real_usd": 57729.507866756714,
+        "mae_interpretation": "POBRE",
+        "mse_normalized": 0.5080950555908491,
+        "mse_real": 5080950555.908491,
+        "mse_interpretation": "POBRE",
+        "rmse_normalized": 0.7128078672341159,
+        "rmse_real_usd": 71280.7867234116,
+        "mape_percent": 147.8637854393647
+    },
+    "direction_metrics": {
+        "direction_accuracy": 0.4724724724724725,
+        "direction_samples": 999
+    },
+    "error_statistics": {
+        "prediction_bias_usd": -9221.3381235041,
+        "max_error_usd": 179958.94115257,
+        "min_error_usd": 2.356288991139932,
+        "avg_predicted_price": 29047.825932502747,
+        "avg_actual_price": 38269.16684410723
+    }
+}

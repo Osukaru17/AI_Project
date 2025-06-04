@@ -1,0 +1,63 @@
+api:
+  binance:
+    rate_limit_delay: 1.0
+    retry_attempts: 3
+    timeout: 30
+data:
+  augmentation_enabled: false
+  feature_selection: false
+  feature_selection_k: 15
+  historical_days: 30
+  min_data_points: 500
+  noise_factor: 0.01
+  onchain_days: 30
+  outlier_threshold: 3.0
+  scaler_type: robust
+features:
+  technical_indicators:
+    bollinger_periods:
+    - 20
+    ema_periods:
+    - 9
+    - 21
+    macd_periods:
+      fast: 12
+      signal: 9
+      slow: 26
+    momentum_periods:
+    - 5
+    - 10
+    rsi_periods:
+    - 14
+model:
+  attention_heads: 4
+  batch_size: 32
+  dense_units:
+  - 32
+  - 16
+  dropout_rate: 0.3
+  epochs: 20
+  gradient_clip_value: 1.0
+  learning_rate: 0.001
+  lstm_units:
+  - 64
+  - 32
+  sequence_length: 30
+  type: lstm_attention
+  use_gradient_clipping: true
+  use_mixed_precision: false
+paths:
+  cache_dir: cache
+  data_dir: data_advanced
+  logs_dir: logs
+  models_dir: models_advanced
+training:
+  early_stopping_patience: 10
+  min_lr: 1.0e-06
+  reduce_lr_factor: 0.5
+  reduce_lr_patience: 5
+  target_f1_score: 0.55
+  test_split: 0.15
+  use_cyclic_lr: false
+  validation_split: 0.15
+  warmup_epochs: 3
