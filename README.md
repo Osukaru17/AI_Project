@@ -87,8 +87,7 @@ adaptativos y pruning automático.
 
 1. Clone este repositorio
 2. Instale las dependencias con `pip install -r requirements.txt`
-3. Copie `.env.example` a `.env` y configure sus credenciales
-4. Ejecute `python verify_system.py` para comprobar que todo esté correctamente instalado
+3. Ejecute `python verify_system.py` para comprobar que todo esté correctamente instalado
 
 ## Uso
 
@@ -281,6 +280,3 @@ Reducción de 50-80% de parámetros manteniendo 95% de la precisión original me
 
 ### **6. Validación Temporal Estricta**
 Metodología específica para series temporales financieras que evita completamente el data leakage.
-
-
-**Nota**: Este sistema está diseñado para fines de investigación. Opera bajo tu propia responsabilidad y consideración de los riesgos asociados.
