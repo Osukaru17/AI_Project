@@ -1,0 +1,21 @@
+{
+    "best_params": {
+        "lstm_layers": 2,
+        "lstm_units": 32,
+        "dense_layers": 1,
+        "dense_units": 64,
+        "dropout_rate": 0.4329770563201687,
+        "recurrent_dropout": 0.14246782213565523,
+        "l2_reg": 0.0023102018878452934,
+        "learning_rate": 0.0002049268011541737,
+        "batch_size": 32,
+        "sequence_length": 30,
+        "batch_normalization": false,
+        "layer_normalization": false,
+        "optimizer_type": "rmsprop",
+        "loss_function": "huber"
+    },
+    "best_score": 999999.0,
+    "n_trials": 50,
+    "optimization_time": "2025-06-03T16:39:30.845928"
+}

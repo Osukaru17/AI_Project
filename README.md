@@ -15,7 +15,7 @@ Sistema de predicción y ejecución para operaciones en Bitcoin con alta precisi
 
 ```bash
 # Instalar dependencias
-pip install ccxt numpy pandas ta tensorflow-gpu requests python-dotenv transformers sklearn web3 python-binance matplotlib optuna
+pip install ccxt numpy pandas ta tensorflow scikit-learn keras-tuner requests python-dotenv transformers sklearn web3 python-binance matplotlib optuna
 ```
 
 ### Estructura de Directorios

@@ -1,0 +1,2 @@
+2025-05-21 11:45:52,632 - btc_trading_bot - INFO - Ejecutor de órdenes inicializado
+2025-05-21 11:45:52,632 - btc_trading_bot - ERROR - Error crítico en el bot: [Errno 2] No such file or directory: 'data\\feature_scaler.pkl'

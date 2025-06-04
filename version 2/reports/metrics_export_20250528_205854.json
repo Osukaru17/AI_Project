@@ -1,0 +1,98 @@
+{
+  "export_timestamp": "2025-05-28T20:58:54.431506",
+  "system_metrics": {
+    "predictions_made": 0,
+    "trades_executed": 0,
+    "successful_trades": 0,
+    "failed_trades": 0,
+    "total_profit_loss": 0.0,
+    "accuracy_rate": 0.0,
+    "uptime_seconds": 0.002663
+  },
+  "historical_metrics": {
+    "predictions_made": [
+      {
+        "timestamp": "2025-05-28T20:58:30.783091",
+        "value": 0
+      }
+    ],
+    "trades_executed": [
+      {
+        "timestamp": "2025-05-28T20:58:30.783091",
+        "value": 0
+      }
+    ],
+    "successful_trades": [
+      {
+        "timestamp": "2025-05-28T20:58:30.783091",
+        "value": 0
+      }
+    ],
+    "failed_trades": [
+      {
+        "timestamp": "2025-05-28T20:58:30.783091",
+        "value": 0
+      }
+    ],
+    "total_profit_loss": [
+      {
+        "timestamp": "2025-05-28T20:58:30.783091",
+        "value": 0.0
+      }
+    ],
+    "accuracy_rate": [
+      {
+        "timestamp": "2025-05-28T20:58:30.783091",
+        "value": 0.0
+      }
+    ],
+    "uptime_seconds": [
+      {
+        "timestamp": "2025-05-28T20:58:30.783091",
+        "value": 0.002663
+      }
+    ],
+    "environment_checks_passed": [
+      {
+        "timestamp": "2025-05-28T20:58:32.675444",
+        "value": 4
+      }
+    ],
+    "environment_score": [
+      {
+        "timestamp": "2025-05-28T20:58:32.675444",
+        "value": 0.8
+      }
+    ],
+    "files_created": [
+      {
+        "timestamp": "2025-05-28T20:58:32.683895",
+        "value": 0
+      }
+    ],
+    "training_started": [
+      {
+        "timestamp": "2025-05-28T20:58:32.686410",
+        "value": 1
+      }
+    ],
+    "training_success": [
+      {
+        "timestamp": "2025-05-28T20:58:42.799873",
+        "value": 1
+      }
+    ],
+    "system_health_score": [
+      {
+        "timestamp": "2025-05-28T20:58:54.420716",
+        "value": 0.8333333333333334
+      }
+    ],
+    "system_ready": [
+      {
+        "timestamp": "2025-05-28T20:58:54.420716",
+        "value": 1
+      }
+    ]
+  }
+}
