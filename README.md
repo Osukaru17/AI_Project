@@ -28,15 +28,19 @@ adaptativos y pruning automático.
 ├── 🧠 nas_optimizer.py # Neural Architecture Search 
 ├── 🎯 hyperparameter_optimizer.py # Optimización anti-overfitting 
 ├── 🚀 optimization_advanced.py # Optimización comprensiva 
-├── 🤖 train_model.py # Entrenamiento con NAS ├── 📊 manage.py # Administrador del sistema 
-├── 🏗️ predictor_factory.py # Factory básico ├── 📋 simple_predictor.py # Predictor fallback ├── 📈 kerastuner_results/ # Resultados KerasTuner 
+├── 🤖 train_model.py # Entrenamiento con NAS
+├── 📊 manage.py # Administrador del sistema 
+├── 🏗️ predictor_factory.py # Factory básico
+├── 📋 simple_predictor.py # Predictor fallback
+├── 📈 kerastuner_results/ # Resultados KerasTuner 
 ├── 🔍 optuna_studies/ # Estudios Optuna 
 ├── 🤖 models_advanced/ # Modelos especializados 
 ├── btc_predictor_multitask_lstm.h5 
 ├── btc_predictor_robust.h5 
 ├── btc_predictor_precision.h5 
 └── btc_predictor_resistant.h5 
-├── 📊 reports/ # Visualizaciones y métricas  ├── nas_convergence_analysis.png 
+├── 📊 reports/ # Visualizaciones y métricas
+├── nas_convergence_analysis.png 
 ├── architecture_comparison.png 
 ├── pruning_analysis.png 
 └── trading_simulation_results.png 
